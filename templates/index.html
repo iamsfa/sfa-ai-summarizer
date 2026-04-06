@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Summarizer Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>✨ AI Document Summarizer</h1>
+        <p class="subtitle">Upload any PDF and get a precise, professional summary in seconds.</p>
+
+        <form id="uploadForm">
+            
+
+           <div class="input-group">
+    <label>📄 Upload PDF Document:</label>
+    <div class="file-upload-wrapper">
+        <input type="file" id="pdf_file" name="pdf_file" accept=".pdf" class="hidden-input" required>
+        <label for="pdf_file" class="custom-file-upload" id="fileLabel">
+            <span id="fileText">📂 Click to Browse or Drop PDF</span>
+        </label>
+    </div>
+</div>
+
+            <button type="submit" id="submitBtn"> Summarize Document</button>
+        </form>
+
+        <div id="loader" class="hidden">⏳ AI is analyzing the document... Please wait.</div>
+        
+        <div id="resultBox" class="hidden">
+            <h3>💡 Key Takeaways:</h3>
+            <div id="summaryText"></div>
+            
+            <button id="downloadBtn" class="secondary-btn">💾 Download Summary (.txt)</button>
+        </div>
+            
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
